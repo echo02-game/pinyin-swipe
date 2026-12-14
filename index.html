@@ -3,53 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>高頻字詞左右走｜普通話字詞朗讀系列</title>
+<title>字詞左記右練｜普通話字詞朗讀系列</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{
   margin:0;
   min-height:100vh;
-  background:linear-gradient(#fff7ec,#ffeff5);
-  color:#4b352c;
+  background:#FFFFFF;
+  color:#2E3F40;
   font:clamp(18px,2.4vw,22px)/1.55 'Yuanti SC',YouYuan,'圆体','PingFang HK','Microsoft JhengHei',sans-serif;
 }
 .page{
   max-width:780px;
   margin:auto;
-  padding:14px clamp(12px,3.8vw,28px) max(18px,env(safe-area-inset-bottom));
+  padding:16px clamp(12px,3.8vw,28px) max(18px,env(safe-area-inset-bottom));
 }
 header,main{text-align:center}
-header,#results{
-  border:2px solid #f3c7d4;
-  border-radius:22px;
-  padding:10px 14px;
-  background:#fffdf9;
+header{
+  border:none;
+  border-radius:26px;
+  padding:14px 18px;
+  background:#F8F6F4;
 }
 header div{
-  color:#92586b;
+  color:#648080;
   font-size:clamp(17px,3.6vw,23px);
+  letter-spacing:.04em;
 }
 h1{
-  margin:0;
-  color:#7e2947;
+  margin:2px 0 0;
+  color:#235759;
   font-size:clamp(28px,6.8vw,46px);
   line-height:1.2;
 }
+#choose{
+  margin:1em 0;
+  display:grid;
+  gap:12px;
+  padding:18px;
+  background:#F8F6F4;
+  border:none;
+  border-radius:26px;
+}
+#choose h2{
+  margin:0;
+  color:#235759;
+}
+#choose p{
+  margin:0 0 4px;
+  color:#587070;
+  font-size:.92em;
+}
+.pick{
+  display:grid;
+  gap:3px;
+  text-align:left;
+  padding:15px 20px;
+  font-weight:bold;
+  border-radius:22px;
+  border:none;
+  background:#E3F4F4;
+  color:#1E4F52;
+  box-shadow:none;
+  transition:transform .12s ease,filter .15s ease;
+}
+.pick:nth-of-type(2){
+  background:#D2E9E9;
+  color:#1C494C;
+}
+.pick:nth-of-type(3){
+  background:#C4DFDF;
+  color:#184245;
+}
+.pick small{
+  font-weight:normal;
+  font-size:.82em;
+  opacity:.85;
+}
+.nav{
+  font-size:.85em;
+  min-height:40px;
+  padding:4px 16px;
+  margin-bottom:.35em;
+  border-radius:999px;
+  background:#F8F6F4;
+  border:none;
+  color:#235759;
+  box-shadow:none;
+}
+#back-tip{
+  margin:.35em auto .5em;
+  padding:10px 16px;
+  max-width:520px;
+  background:#E3F4F4;
+  border:none;
+  border-radius:16px;
+  color:#1E4F52;
+  font-size:clamp(14px,3vw,17px);
+}
+#list-title{
+  margin:.2em 0 .35em;
+  font-size:clamp(18px,4vw,24px);
+  color:#235759;
+}
 #instructions{
   text-align:left;
-  margin:.65em 0;
-  padding:7px 12px;
-  border:1.5px solid #efd3b9;
-  border-radius:16px;
-  background:#fffdf9;
+  margin:.55em 0;
+  padding:9px 14px;
+  border:none;
+  border-radius:18px;
+  background:#F8F6F4;
   font-size:clamp(14px,2.8vw,16px);
   line-height:1.45;
-  color:#6c4f43;
+  color:#4F6466;
 }
 #instructions summary{
   cursor:pointer;
-  color:#884529;
+  color:#235759;
   font-weight:bold;
 }
 #instructions p{margin:.35em 0 0}
@@ -58,23 +129,30 @@ button,select{
   font:inherit;
   min-height:48px;
   color:inherit;
-  background:white;
-  border:2px solid #eeb6c8;
+  background:#F8F6F4;
+  border:none;
   border-radius:18px;
-  padding:6px 14px;
+  padding:6px 16px;
   cursor:pointer;
+  box-shadow:none;
+  transition:transform .12s ease,filter .15s ease;
+}
+button:active{
+  transform:scale(.98);
+  filter:brightness(.96);
 }
 button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{
-  outline:3px solid #923759;
+  outline:3px solid #235759;
   outline-offset:3px;
 }
 #progress{
   display:inline-block;
   margin:.2em 0 .45em;
-  background:#fff2cb;
-  color:#714a20;
+  background:#E3F4F4;
+  color:#1E4F52;
+  border:none;
   border-radius:999px;
-  padding:2px 14px;
+  padding:3px 16px;
   font-size:clamp(15px,3vw,18px);
 }
 .stage{overflow:hidden;padding:4px 4px 12px}
@@ -87,77 +165,114 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,
   touch-action:pan-y pinch-zoom;
   user-select:none;
   -webkit-user-select:none;
-  background:linear-gradient(white,#fff8ee);
-  border:3px solid #eda4b9;
-  border-radius:30px;
-  box-shadow:0 8px 18px #c46b8c29;
+  background:#F8F6F4;
+  border:none;
+  border-radius:32px;
+  box-shadow:0 8px 24px rgba(102,148,148,.12);
   transition:transform .18s ease;
   overflow-wrap:anywhere;
 }
 .word{
   font-size:clamp(64px,18vw,120px);
   line-height:1.15;
+  color:#1F3536;
 }
+.word.long{font-size:clamp(34px,11vw,82px)}
 .pin{
   font:clamp(30px,7.8vw,52px)/1.25 Calibri,'Segoe UI',Arial,sans-serif;
-  color:#943550;
+  color:#2B6E70;
   margin-bottom:6px;
 }
+.pin.long{font-size:clamp(24px,6vw,42px)}
 .hint{
   font-size:clamp(14px,3.2vw,17px);
-  color:#84636b;
+  color:#6A8284;
   margin-top:8px;
 }
 .notice{
   font-size:clamp(14px,3vw,16px);
-  color:#74545c;
+  color:#4A6466;
   margin:.35em 0 0;
 }
 .audio{
   margin:.55em 0;
-  padding:10px 12px;
-  background:#fff5fa;
-  border:2px dashed #efb6c8;
-  border-radius:20px;
+  padding:12px 14px;
+  background:#E3F4F4;
+  border:none;
+  border-radius:22px;
 }
 .audio label{display:inline-block;margin:.25em .35em}
-#play,#copy{background:#ffe3ec;color:#7e2e49}
-#restart{background:#fff3d6}
-.actions{display:flex;gap:8px;margin:.6em 0}
+#rate{background:#FFFFFF}
+#play,#copy{
+  background:#C4DFDF;
+  color:#184245;
+}
+#download{
+  background:#D2E9E9;
+  color:#1C494C;
+}
+#restart{
+  background:#E3F4F4;
+  color:#1E4F52;
+}
+.result-btns{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:.8em 0 .4em;
+}
+.result-date{
+  font-size:.9em;
+  color:#587070;
+  margin:.15em 0 .5em;
+}
+.actions{display:flex;gap:10px;margin:.6em 0}
 .actions button{
   flex:1;
-  background:#dff6ea;
-  color:#235c42;
-  border-color:#8fd3b1;
+  background:#D2E9E9;
+  color:#1C494C;
 }
 .actions button+button{
-  background:#ffecd9;
-  color:#7f4518;
-  border-color:#f4b882;
+  background:#C4DFDF;
+  color:#184245;
 }
 #end{
   width:100%;
-  background:#a13e60;
-  color:white;
-  border-color:#923759;
+  background:#4C8688;
+  color:#FFFFFF;
 }
-#results{margin-top:10px}
-textarea{width:100%;font:inherit;border-radius:12px;padding:8px}
+#results{
+  margin-top:10px;
+  border:none;
+  border-radius:26px;
+  padding:18px;
+  background:#F8F6F4;
+}
+textarea{
+  width:100%;
+  font:inherit;
+  color:#2E3F40;
+  background:#FFFFFF;
+  border:none;
+  border-radius:14px;
+  padding:10px;
+}
 #lists{text-align:left;overflow-wrap:anywhere}
-h2,h3{margin:.5em 0;color:#80324c}
-a{color:#853252}
+h2,h3{margin:.5em 0;color:#235759}
+a{color:#235759}
 footer{
   text-align:right;
   font-size:clamp(13px,2.4vw,16px);
-  color:#665f60;
+  color:#758485;
   margin-top:20px;
 }
 .bottom-tools{
   margin-top:12px;
   padding-top:10px;
-  border-top:1px solid #ead5dc;
+  border-top:none;
   font-size:clamp(13px,2.8vw,15px);
-  color:#74545c;
+  color:#587070;
   text-align:left;
 }
 .bottom-bar{
@@ -169,12 +284,12 @@ footer{
 }
 #retry-voice{
   min-height:36px;
-  padding:4px 12px;
+  padding:4px 14px;
   font-size:clamp(13px,2.8vw,15px);
   border-radius:999px;
-  border:1.5px solid #e7c98f;
-  background:#fff7df;
-  color:#714a20;
+  border:none;
+  background:#E3F4F4;
+  color:#1E4F52;
 }
 #speech-help{
   margin:0;
@@ -186,16 +301,16 @@ footer{
 }
 #speech-help summary{
   cursor:pointer;
-  color:#853252;
+  color:#235759;
   font-weight:normal;
   text-decoration:underline;
 }
 #speech-help .help-body{
   margin-top:8px;
-  padding:10px 12px;
-  border:1.5px solid #efd3b9;
-  border-radius:14px;
-  background:#fffdf9;
+  padding:12px 14px;
+  border:none;
+  border-radius:16px;
+  background:#F8F6F4;
 }
 #speech-help h3{
   font-size:1em;
@@ -214,49 +329,65 @@ footer{
 <div class="page">
   <header>
     <div>普通話字詞朗讀系列</div>
-    <h1>高頻字詞左右走</h1>
+    <h1>字詞左記右練</h1>
   </header>
   <main>
-    <details open id="instructions">
-      <summary>朗讀指引（共 <span id="total"></span> 詞）</summary>
-      <p>先讀字詞，點卡看拼音及聽示範；讀對左滑，讀錯右滑（或按下方按鈕）。</p>
-    </details>
-    <section id="game" aria-label="朗讀練習">
-      <p id="progress" aria-live="polite"></p>
-      <div class="stage">
-        <button type="button" class="card" id="card" aria-expanded="false" aria-controls="pin audio">
-          <span class="pin" id="pin" hidden></span>
-          <span class="word" id="word"></span>
-          <span class="hint" id="hint"></span>
-        </button>
-      </div>
-      <div class="audio" id="audio" hidden>
-        <button id="play" type="button">AI朗讀示範</button>
-        <label>語速
-          <select id="rate">
-            <option value="1" selected>正常</option>
-            <option value="0.65">慢速</option>
-          </select>
-        </label>
-        <p class="notice"><span id="sound" role="status"></span> <a href="#speech-help" id="help-link" hidden>無法發出普通話？</a></p>
-      </div>
-      <div class="actions">
-        <button id="left" type="button">← 已掌握</button>
-        <button id="right" type="button">再練習 →</button>
-      </div>
-      <button id="end" type="button">結束朗讀</button>
+    <section id="choose" aria-labelledby="choose-title">
+      <h2 id="choose-title" tabindex="-1">選擇詞表</h2>
+      <p>選一組字詞，開始翻卡練習。</p>
+      <button class="pick" data-set="high" type="button">高頻字詞<small></small></button>
+      <button class="pick" data-set="single" type="button">表二生僻字詞選讀：單音節字<small></small></button>
+      <button class="pick" data-set="multi" type="button">表二生僻詞語選讀：多音節詞語<small></small></button>
     </section>
-    <section id="results" hidden>
-      <h2 id="heading" tabindex="-1">朗讀結果</h2>
-      <p id="copyNote" role="status"></p>
-      <div id="lists"></div>
-      <button id="copy" type="button">複製結果</button>
-      <button id="restart" type="button">再練一次</button>
-      <div id="manual" hidden>
-        <p><label for="text">請長按下方文字，再選擇「全選」和「複製」。</label></p>
-        <textarea id="text" rows="6" readonly></textarea>
-      </div>
-    </section>
+    <div id="session" hidden>
+      <button id="back" class="nav" type="button">← 返回詞表選擇</button>
+      <p id="back-tip" role="alert" hidden></p>
+      <h2 id="list-title"></h2>
+      <details open id="instructions">
+        <summary>朗讀指引（共 <span id="total"></span> 張卡）</summary>
+        <p>先讀字詞，點卡看拼音及聽示範；讀對左滑，讀錯右滑（或按下方按鈕）。</p>
+      </details>
+      <section id="game" aria-label="朗讀練習">
+        <p id="progress" aria-live="polite"></p>
+        <div class="stage">
+          <button type="button" class="card" id="card" aria-expanded="false" aria-controls="pin audio">
+            <span class="pin" id="pin" hidden></span>
+            <span class="word" id="word"></span>
+            <span class="hint" id="hint"></span>
+          </button>
+        </div>
+        <div class="audio" id="audio" hidden>
+          <button id="play" type="button">AI朗讀示範</button>
+          <label>語速
+            <select id="rate">
+              <option value="1" selected>正常</option>
+              <option value="0.65">慢速</option>
+            </select>
+          </label>
+          <p class="notice"><span id="sound" role="status"></span> <a href="#speech-help" id="help-link" hidden>無法發出普通話？</a></p>
+        </div>
+        <div class="actions">
+          <button id="left" type="button">← 已掌握</button>
+          <button id="right" type="button">再練習 →</button>
+        </div>
+        <button id="end" type="button">結束朗讀</button>
+      </section>
+      <section id="results" hidden>
+        <h2 id="heading" tabindex="-1">朗讀結果</h2>
+        <p id="result-date" class="result-date"></p>
+        <p id="copyNote" role="status"></p>
+        <div id="lists"></div>
+        <div class="result-btns">
+          <button id="copy" type="button">複製結果</button>
+          <button id="download" type="button">下載 TXT 紀錄</button>
+          <button id="restart" type="button">再練一次</button>
+        </div>
+        <div id="manual" hidden>
+          <p><label for="text">請長按下方文字，再選擇「全選」和「複製」。</label></p>
+          <textarea id="text" rows="6" readonly></textarea>
+        </div>
+      </section>
+    </div>
   </main>
   <footer>
     <div>標準注音請參考《普通話水平測試實施綱要（2021年版）》。 AI錄音僅供參考。</div>
@@ -280,7 +411,7 @@ footer{
             <li>在語音引擎設定中選「安裝語音資料」，下載並選用普通話語音，例如「中文（中國）」。</li>
             <li>回到 Chrome 重新載入，再點「AI朗讀示範」。</li>
           </ol>
-          <p>如仍無聲或讀成其他語言，可參考拼音繼續練習。裝置語音只供參考，多音字只會示範其中一種讀法。</p>
+          <p>多音字的裝置語音只示範其中一種讀法；拼音按詞表顯示，標準讀音以《綱要》為準。</p>
         </div>
       </details>
       <button id="retry-voice" type="button" hidden>無聲？換音色重播</button>
@@ -289,19 +420,40 @@ footer{
 </div>
 <script>
 'use strict';
-const data=[[1, "安", "ān"], [2, "白", "bái"], [3, "報", "bào"], [4, "保", "bǎo"], [5, "本", "běn"], [6, "變", "biàn"], [7, "邊", "biān"], [8, "病", "bìng"], [9, "不", "bù"], [10, "產", "chǎn"], [11, "場", "chǎng、cháng"], [12, "長", "cháng、zhǎng"], [13, "車", "chē、jū"], [14, "成", "chéng"], [15, "程", "chéng"], [16, "出/齣", "chū"], [17, "傳", "chuán、zhuàn"], [18, "打", "dǎ"], [19, "大", "dà、dài"], [20, "當/噹", "dāng、dàng"], [21, "道", "dào"], [22, "導", "dǎo"], [23, "得", "dé、děi"], [24, "地", "dì"], [25, "電", "diàn"], [26, "點", "diǎn"], [27, "調", "diào、tiáo"], [28, "定", "dìng"], [29, "動", "dòng"], [30, "度", "dù、duó"], [31, "對", "duì"], [32, "法", "fǎ"], [33, "發/髮", "fā、fà"], [34, "反", "fǎn"], [35, "放", "fàng"], [36, "方", "fāng"], [37, "分", "fēn、fèn"], [38, "風", "fēng"], [39, "複/復", "fù"], [40, "感", "gǎn"], [41, "高", "gāo"], [42, "工", "gōng"], [43, "公", "gōng"], [44, "光", "guāng"], [45, "國", "guó"], [46, "過", "guò、guō"], [47, "海", "hǎi"], [48, "好", "hǎo、hào"], [49, "合/閤", "hé"], [50, "后/後", "hòu"], [51, "化", "huà"], [52, "花", "huā"], [53, "回/迴", "huí"], [54, "會", "huì、kuài"], [55, "火", "huǒ"], [56, "集", "jí"], [57, "機", "jī"], [58, "家/傢", "jiā"], [59, "見", "jiàn、xiàn"], [60, "交", "jiāo"], [61, "教", "jiào、jiāo"], [62, "接", "jiē"], [63, "結", "jié、jiē"], [64, "解", "jiě、jiè、xiè"], [65, "進", "jìn"], [66, "金", "jīn"], [67, "精", "jīng"], [68, "經", "jīng、jìng"], [69, "軍", "jūn"], [70, "開", "kāi"], [71, "可", "kě、kè"], [72, "空", "kōng、kòng"], [73, "口", "kǒu"], [74, "來", "lái"], [75, "老", "lǎo"], [76, "樂", "lè、yuè"], [77, "力", "lì"], [78, "立", "lì"], [79, "利", "lì"], [80, "理", "lǐ"], [81, "量", "liáng、liàng"], [82, "領", "lǐng"], [83, "流", "liú"], [84, "路", "lù"], [85, "論", "lùn、lún"], [86, "落", "luò、lào、là"], [87, "美", "měi"], [88, "門", "mén"], [89, "面/麵", "miàn"], [90, "民", "mín"], [91, "名", "míng"], [92, "明", "míng"], [93, "目", "mù"], [94, "難", "nán、nàn"], [95, "能", "néng"], [96, "年", "nián"], [97, "品", "pǐn"], [98, "平", "píng"], [99, "氣", "qì"], [100, "起", "qǐ"], [101, "期", "qī"], [102, "前", "qián"], [103, "强", "qiáng、qiǎng、jiàng"], [104, "親", "qīn、qìng"], [105, "情", "qíng"], [106, "求", "qiú"], [107, "取", "qǔ"], [108, "權", "quán"], [109, "然", "rán"], [110, "熱", "rè"], [111, "人", "rén"], [112, "任", "rèn、rén"], [113, "日", "rì"], [114, "入", "rù"], [115, "色", "sè"], [116, "山", "shān"], [117, "上", "shàng、shǎng"], [118, "神", "shén"], [119, "身", "shēn"], [120, "生", "shēng"], [121, "聲", "shēng"], [122, "實", "shí"], [123, "時", "shí"], [124, "事", "shì"], [125, "視", "shì"], [126, "勢", "shì"], [127, "失", "shī"], [128, "受", "shòu"], [129, "手", "shǒu"], [130, "收", "shōu"], [131, "書", "shū"], [132, "數", "shù、shǔ、shuò"], [133, "水", "shuǐ"], [134, "説", "shuō、shuì、yuè"], [135, "體", "tǐ"], [136, "天", "tiān"], [137, "同", "tóng"], [138, "通", "tōng"], [139, "頭", "tóu"], [140, "外", "wài"], [141, "文", "wén"], [142, "無", "wú"], [143, "物", "wù"], [144, "務", "wù"], [145, "下", "xià"], [146, "線", "xiàn"], [147, "相", "xiāng、xiàng"], [148, "小", "xiǎo"], [149, "信", "xìn"], [150, "心", "xīn"], [151, "新", "xīn"], [152, "性", "xìng"], [153, "行", "xíng、háng、hàng、héng"], [154, "學", "xué"], [155, "言", "yán"], [156, "眼", "yǎn"], [157, "要", "yào、yāo"], [158, "業", "yè"], [159, "意", "yì"], [160, "一", "yī"], [161, "音", "yīn"], [162, "應", "yīng、yìng"], [163, "用", "yòng"], [164, "有", "yǒu"], [165, "于/於", "yú"], [166, "語", "yǔ"], [167, "原", "yuán"], [168, "員", "yuán"], [169, "戰", "zhàn"], [170, "政", "zhèng"], [171, "正", "zhèng、zhēng"], [172, "制/製", "zhì"], [173, "重", "zhòng、chóng"], [174, "中", "zhōng、zhòng"], [175, "主", "zhǔ"], [176, "轉", "zhuǎn、zhuàn"], [177, "自", "zì"], [178, "子", "zǐ"], [179, "作", "zuò、zuō"]];
-const recorded=new Set([]); // 已上傳的 MP3 編號，例如 new Set([1]) 對應 audio/1.mp3。
+const sets={"high": [[1, "安", "ān"], [2, "白", "bái"], [3, "報", "bào"], [4, "保", "bǎo"], [5, "本", "běn"], [6, "變", "biàn"], [7, "邊", "biān"], [8, "病", "bìng"], [9, "不", "bù"], [10, "產", "chǎn"], [11, "場", "chǎng、cháng"], [12, "長", "cháng、zhǎng"], [13, "車", "chē、jū"], [14, "成", "chéng"], [15, "程", "chéng"], [16, "出/齣", "chū"], [17, "傳", "chuán、zhuàn"], [18, "打", "dǎ"], [19, "大", "dà、dài"], [20, "當/噹", "dāng、dàng"], [21, "道", "dào"], [22, "導", "dǎo"], [23, "得", "dé、děi"], [24, "地", "dì"], [25, "電", "diàn"], [26, "點", "diǎn"], [27, "調", "diào、tiáo"], [28, "定", "dìng"], [29, "動", "dòng"], [30, "度", "dù、duó"], [31, "對", "duì"], [32, "法", "fǎ"], [33, "發/髮", "fā、fà"], [34, "反", "fǎn"], [35, "放", "fàng"], [36, "方", "fāng"], [37, "分", "fēn、fèn"], [38, "風", "fēng"], [39, "複/復", "fù"], [40, "感", "gǎn"], [41, "高", "gāo"], [42, "工", "gōng"], [43, "公", "gōng"], [44, "光", "guāng"], [45, "國", "guó"], [46, "過", "guò、guō"], [47, "海", "hǎi"], [48, "好", "hǎo、hào"], [49, "合/閤", "hé"], [50, "后/後", "hòu"], [51, "化", "huà"], [52, "花", "huā"], [53, "回/迴", "huí"], [54, "會", "huì、kuài"], [55, "火", "huǒ"], [56, "集", "jí"], [57, "機", "jī"], [58, "家/傢", "jiā"], [59, "見", "jiàn、xiàn"], [60, "交", "jiāo"], [61, "教", "jiào、jiāo"], [62, "接", "jiē"], [63, "結", "jié、jiē"], [64, "解", "jiě、jiè、xiè"], [65, "進", "jìn"], [66, "金", "jīn"], [67, "精", "jīng"], [68, "經", "jīng、jìng"], [69, "軍", "jūn"], [70, "開", "kāi"], [71, "可", "kě、kè"], [72, "空", "kōng、kòng"], [73, "口", "kǒu"], [74, "來", "lái"], [75, "老", "lǎo"], [76, "樂", "lè、yuè"], [77, "力", "lì"], [78, "立", "lì"], [79, "利", "lì"], [80, "理", "lǐ"], [81, "量", "liáng、liàng"], [82, "領", "lǐng"], [83, "流", "liú"], [84, "路", "lù"], [85, "論", "lùn、lún"], [86, "落", "luò、lào、là"], [87, "美", "měi"], [88, "門", "mén"], [89, "面/麵", "miàn"], [90, "民", "mín"], [91, "名", "míng"], [92, "明", "míng"], [93, "目", "mù"], [94, "難", "nán、nàn"], [95, "能", "néng"], [96, "年", "nián"], [97, "品", "pǐn"], [98, "平", "píng"], [99, "氣", "qì"], [100, "起", "qǐ"], [101, "期", "qī"], [102, "前", "qián"], [103, "强", "qiáng、qiǎng、jiàng"], [104, "親", "qīn、qìng"], [105, "情", "qíng"], [106, "求", "qiú"], [107, "取", "qǔ"], [108, "權", "quán"], [109, "然", "rán"], [110, "熱", "rè"], [111, "人", "rén"], [112, "任", "rèn、rén"], [113, "日", "rì"], [114, "入", "rù"], [115, "色", "sè"], [116, "山", "shān"], [117, "上", "shàng、shǎng"], [118, "神", "shén"], [119, "身", "shēn"], [120, "生", "shēng"], [121, "聲", "shēng"], [122, "實", "shí"], [123, "時", "shí"], [124, "事", "shì"], [125, "視", "shì"], [126, "勢", "shì"], [127, "失", "shī"], [128, "受", "shòu"], [129, "手", "shǒu"], [130, "收", "shōu"], [131, "書", "shū"], [132, "數", "shù、shǔ、shuò"], [133, "水", "shuǐ"], [134, "説", "shuō、shuì、yuè"], [135, "體", "tǐ"], [136, "天", "tiān"], [137, "同", "tóng"], [138, "通", "tōng"], [139, "頭", "tóu"], [140, "外", "wài"], [141, "文", "wén"], [142, "無", "wú"], [143, "物", "wù"], [144, "務", "wù"], [145, "下", "xià"], [146, "線", "xiàn"], [147, "相", "xiāng、xiàng"], [148, "小", "xiǎo"], [149, "信", "xìn"], [150, "心", "xīn"], [151, "新", "xīn"], [152, "性", "xìng"], [153, "行", "xíng、háng、hàng、héng"], [154, "學", "xué"], [155, "言", "yán"], [156, "眼", "yǎn"], [157, "要", "yào、yāo"], [158, "業", "yè"], [159, "意", "yì"], [160, "一", "yī"], [161, "音", "yīn"], [162, "應", "yīng、yìng"], [163, "用", "yòng"], [164, "有", "yǒu"], [165, "于/於", "yú"], [166, "語", "yǔ"], [167, "原", "yuán"], [168, "員", "yuán"], [169, "戰", "zhàn"], [170, "政", "zhèng"], [171, "正", "zhèng、zhēng"], [172, "制/製", "zhì"], [173, "重", "zhòng、chóng"], [174, "中", "zhōng、zhòng"], [175, "主", "zhǔ"], [176, "轉", "zhuǎn、zhuàn"], [177, "自", "zì"], [178, "子", "zǐ"], [179, "作", "zuò、zuō"]], "single": [[1, "螯", "áo"], [2, "鋇", "bèi"], [3, "苯", "běn"], [4, "迸", "bèng"], [5, "鉢", "bō"], [6, "鉑", "bó"], [7, "箔", "bó"], [8, "抻", "chēn"], [9, "嗤", "chī"], [10, "躥", "cuān"], [11, "攢", "cuán/zǎn"], [12, "啐", "cuì"], [13, "皴", "cūn"], [14, "銼", "cuò"], [15, "貂", "diāo"], [16, "錠", "dìng"], [17, "犢", "dú"], [18, "煅", "duàn"], [19, "腭", "è"], [20, "擀", "gǎn"], [21, "篙", "gāo"], [22, "咯", "gē/kǎ/luò"], [23, "頜", "gé/hé"], [24, "膈", "gé"], [25, "氦", "hài"], [26, "蚶", "hān"], [27, "郝", "hǎo"], [28, "壑", "hè"], [29, "喙", "huì"], [30, "瘠", "jí"], [31, "戟", "jǐ"], [32, "麂", "jǐ"], [33, "髻", "jì"], [34, "莢", "jiá"], [35, "諫", "jiàn"], [36, "絳", "jiàng"], [37, "犟", "jiàng"], [38, "靳", "jìn"], [39, "廐", "jiù"], [40, "踞", "jù"], [41, "撅", "juē"], [42, "厥", "juē"], [43, "攫", "jué"], [44, "奎", "kuí"], [45, "鋰", "lǐ"], [46, "撂", "liào"], [47, "綹", "liǔ"], [48, "隴", "lǒng"], [49, "擄", "lǔ"], [50, "麓", "lù"], [51, "捋", "luō"], [52, "摞", "luò"], [53, "鰻", "mán"], [54, "螨", "mǎn"], [55, "鉚", "mǎo"], [56, "冪", "mì"], [57, "抿", "mǐn"], [58, "倪", "ní"], [59, "拈", "niān"], [60, "蔫", "niān"], [61, "黏", "nián"], [62, "廿", "niàn"], [63, "嚙", "niè"], [64, "鎳", "niè"], [65, "裴", "péi"], [66, "癖", "pǐ"], [67, "瞥", "piē"], [68, "瞟", "piǎo"], [69, "沏", "qī"], [70, "畦", "qí"], [71, "鞘", "qiào/shāo"], [72, "噙", "qín"], [73, "磬", "qìng"], [74, "祛", "qū"], [75, "蛆", "qū"], [76, "闕", "quē/què"], [77, "仨", "sā"], [78, "卅", "sà"], [79, "繅", "sāo"], [80, "麝", "shè"], [81, "砷", "shēn"], [82, "噬", "shì"], [83, "舐", "shì"], [84, "螫", "shì"], [85, "舜", "shùn"], [86, "俟", "sì"], [87, "嗣", "sì"], [88, "綏", "suí"], [89, "鈦", "tài"], [90, "佟", "tóng"], [91, "剜", "wān"], [92, "韋", "wéi"], [93, "甕", "wèng"], [94, "晤", "wù"], [95, "兮", "xī"], [96, "銑", "xǐ/xiǎn"], [97, "涎", "xián"], [98, "霰", "xiàn"], [99, "楔", "xiē"], [100, "邢", "xíng"], [101, "掖", "yē/yè"], [102, "噎", "yē"], [103, "曳", "yè"], [104, "膺", "yīng"], [105, "蛹", "yǒng"], [106, "釉", "yòu"], [107, "垣", "yuán"], [108, "咂", "zā"], [109, "崽", "zǎi"], [110, "仄", "zè"], [111, "蘸", "zhàn"], [112, "褶", "zhè"], [113, "砧", "zhēn"], [114, "炙", "zhì"], [115, "冢", "zhǒng"], [116, "篆", "zhuàn"], [117, "漬", "zì"], [118, "鬃", "zōng"], [119, "攥", "zuàn"]], "multi": [[1, "皑皑", "ái ái"], [2, "黯然", "àn rán"], [3, "盎然", "àng rán"], [4, "白樺", "bái huà"], [5, "棒槌", "bàng chui"], [6, "刨子", "bào zi"], [7, "背脊", "bèi jǐ"], [8, "笨拙", "bèn zhuō"], [9, "逼供", "bī gòng"], [10, "比擬", "bǐ nǐ"], [11, "筆觸", "bǐ chù"], [12, "鄙夷", "bǐ yí"], [13, "幣制", "bì zhì"], [14, "閉塞", "bì sè"], [15, "婢女", "bì nǚ"], [16, "邊陲", "biān chuí"], [17, "編撰", "biān zhuàn"], [18, "編纂", "biān zuǎn"], [19, "屏息", "bǐng xī"], [20, "病菌", "bìng jūn"], [21, "病榻", "bìng tà"], [22, "病竈", "bìng zào"], [23, "摒棄", "bìng qì"], [24, "剝蝕", "bō shí"], [25, "薄荷", "bò he"], [26, "不啻", "bù chì"], [27, "不脛而走", "bù jìng ér zǒu"], [28, "不拘一格", "bù jū yī gé"], [29, "不屑", "bù xiè"], [30, "不遺餘力", "bù yí yú lì"], [31, "步履", "bù lǚ"], [32, "采掘", "cǎi jué"], [33, "彩塑", "cǎi sù"], [34, "剎那", "chà nà"], [35, "詫異", "chà y ì"], [36, "攙扶", "chān fú"], [37, "潺潺", "chán chán"], [38, "蟾蜍", "chán chú"], [39, "懺悔", "chàn huǐ"], [40, "廠礦", "chǎng kuàng"], [41, "悵惘", "chàng wǎng"], [42, "巢穴", "cháo xué"], [43, "沉鬱", "chén yù"], [44, "稱頌", "chēng sòng"], [45, "承襲", "chéng xí"], [46, "熾烈", "chì liè"], [47, "充塞", "chōng sè"], [48, "憧憬", "chōng jǐng"], [49, "抽搐", "chōu chù"], [50, "抽調", "chōu diào"], [51, "抽泣", "chōu qì"], [52, "抽穗", "chōu suì"], [53, "惆悵", "chóu chàng"], [54, "躊躇", "chóu chú"], [55, "出類拔萃", "chū lèi bá cuì"], [56, "觸鬚", "chù xū"], [57, "船舷", "chuán xián"], [58, "創口", "chuāng kǒu"], [59, "瘡疤", "chuāng bā"], [60, "床鋪", "chuáng pù"], [61, "啜泣", "chuò qì"], [62, "粗獷", "cū guǎng"], [63, "簇擁", "cù yōng"], [64, "淬火", "cuì huǒ"], [65, "耷拉", "dā la"], [66, "大赦", "dà shè"], [67, "玳瑁", "dài mào"], [68, "膽囊", "dǎn náng"], [69, "膽怯", "dǎn qiè"], [70, "蕩漾", "dàng yàng"], [71, "得逞", "dé chěng"], [72, "堤壩", "dī bà"], [73, "抵觸", "dǐ chù"], [74, "抵禦", "dǐ yù"], [75, "地窖", "dì jiào"], [76, "電纜", "diàn lǎn"], [77, "刁難", "diāo nàn"], [78, "訂正", "dìng zhèng"], [79, "洞穴", "dòng xué"], [80, "斗笠", "dǒu lì"], [81, "篤信", "dǔ xìn"], [82, "堵塞", "dǔ sè"], [83, "對峙", "duì zhì"], [84, "扼殺", "è shā"], [85, "發黴", "fā méi"], [86, "帆船", "fān chuán"], [87, "反芻", "fán chú"], [88, "梵文", "fàn wén"], [89, "方興未艾", "fāng xìng wèi’ ài"], [90, "防偽", "fáng wěi"], [91, "分娩", "fēn miǎn"], [92, "分蘗", "fēn niè"], [93, "豐腴", "fēng yú"], [94, "峰巒", "fēng luán"], [95, "拂曉", "fú xiǎo"], [96, "俘獲", "fú huò"], [97, "俯瞰", "fǔ kàn"], [98, "乾癟", "gān biě"], [99, "乾涸", "gān hé"], [100, "坩堝", "gān guō"], [101, "桿菌", "gǎn jūn"], [102, "高瞻遠矚", "gāo zhān yuan zhǔ"], [103, "更迭", "gēng dié"], [104, "哽咽", "gěng yè"], [105, "勾勒", "gōu lè"], [106, "骨髓", "gǔsuǐ"], [107, "光纖", "guāng xiān"], [108, "廣袤", "guǎng mào"], [109, "瑰寶", "guī bǎo"], [110, "桂冠", "guì guān"], [111, "國粹", "guó cuì"], [112, "海峽", "hǎi xiá"], [113, "憨厚", "hān hòu"], [114, "寒噤", "hán jìn"], [115, "寒顫", "hán zhàn"], [116, "好惡", "hào wù"], [117, "荷爾蒙", "hé’ ěr méng"], [118, "紅暈", "hóng yùn"], [119, "洪澇", "hóng lào"], [120, "厚薄", "hòu bó"], [121, "花萼", "huā’ è"], [122, "花冠", "huā guān"], [123, "花圃", "huā pǔ"], [124, "花蕊", "huā ruǐ"], [125, "豢養", "huàn yǎng"], [126, "荒謬", "huāng miù"], [127, "黃疸", "huáng dǎn"], [128, "黃澄澄", "huáng dēng dēng"], [129, "灰燼", "huī jìn"], [130, "洄游", "huí yóu"], [131, "彙編", "huì biān"], [132, "會晤", "huì wù"], [133, "薈萃", "huì cuì"], [134, "彗星", "huì xīng"], [135, "豁口", "huō kǒu"], [136, "羈絆", "jī bàn"], [137, "汲取", "jí qǔ"], [138, "急遽", "jí jù"], [139, "給養", "jǐ yǎng"], [140, "假藉", "jiǎ jiè"], [141, "駕馭", "jià yù"], [142, "肩胛", "jiān jiǎ"], [143, "緘默", "jiān mò"], [144, "繭子", "jiǎn zi"], [145, "間斷", "jiàn duàn"], [146, "艦隊", "jiàn duì"], [147, "獎券", "jiǎng quàn"], [148, "焦灼", "jiāo zhuó"], [149, "叫嚷", "jiào rǎng"], [150, "校對", "jiào duì"], [151, "接洽", "jiē qià"], [152, "秸稈", "jiē gǎn"], [153, "驚詫", "jīng chà"], [154, "驚駭", "jīng hài"], [155, "靜謐", "jìng mì"], [156, "炯炯", "jiǒng jiǒng"], [157, "窘迫", "jiǒng pò"], [158, "糾纏", "jiū chán"], [159, "眷屬", "juàn shǔ"], [160, "訣竅", "jué qiào"], [161, "攫取", "jué qǔ"], [162, "開鑿", "kāi záo"], [163, "恪守", "kè shǒu"], [164, "鏗鏘", "kēng qiāng"], [165, "恐嚇", "kǒng hè"], [166, "傀儡", "kuǐ lěi"], [167, "烙印", "lào yìn"], [168, "勒令", "lè lìng"], [169, "纍贅", "léi zhui"], [170, "纍積", "lěi jī"], [171, "肋骨", "lèi gǔ"], [172, "棱角", "léng jiǎo"], [173, "隸屬", "lì shǔ"], [174, "漣漪", "lián yī"], [175, "臉龐", "liǎn páng"], [176, "踉蹌", "liàng qiàng"], [177, "翎子", "líng zi"], [178, "爐竈", "lú zào"], [179, "孿生", "luán shēng"], [180, "蠻橫", "mán hèng"], [181, "黴爛", "méi làn"], [182, "夢囈", "mèng yì"], [183, "彌散", "mí sàn"], [184, "糜爛", "mí làn"], [185, "面頰", "miàn jiá"], [186, "泯滅", "mǐn miè"], [187, "謬論", "miù lùn"], [188, "抹殺", "mǒ shā"], [189, "囊括", "náng kuò"], [190, "腦髓", "nǎo suǐ"], [191, "鳥瞰", "niǎo kàn"], [192, "牛犢", "niú dú"], [193, "謳歌", "ōu gē"], [194, "盤剝", "pán bō"], [195, "狍子", "páo zi"], [196, "噴嚏", "pēn tì"], [197, "抨擊", "pēng jī"], [198, "毗鄰", "pí lín"], [199, "痞子", "pǐ zi"], [200, "媲美", "pì měi"], [201, "漂白粉", "piǎo bái fěn"], [202, "匍匐", "pú fú"], [203, "期刊", "qīkān"], [204, "迄今", "qì jīn"], [205, "青稞", "qīng kē"], [206, "軀殼", "qū qiào"], [207, "蜷縮", "quán suō"], [208, "商賈", "shāng gǔ"], [209, "商榷", "shāng què"], [210, "晌午", "shǎng wǔ"], [211, "深惡痛絕", "shēn wù tòng jué"], [212, "神龕", "shén kān"], [213, "虱子", "shī zi"], [214, "拾掇", "shí duo"], [215, "書齋", "shū zhāi"], [216, "倏然", "shū rán"], [217, "水泵", "shuǐ bèng"], [218, "水獺", "shuǐ tǎ"], [219, "碩果", "shuò guǒ"], [220, "思忖", "sī cǔn"], [221, "坍塌", "tān tā"], [222, "搪塞", "tang sè"], [223, "縧蟲", "tāo chóng"], [224, "逃竄", "táo cuàn"], [225, "田埂", "tián gěng"], [226, "鐵鍬", "tiě qiāo"], [227, "鐵锨", "tiě xiān"], [228, "偷襲", "tōu xí"], [229, "頭盔", "tóu kuī"], [230, "投擲", "tuó zhì"], [231, "土坯", "tǔ pī"], [232, "威嚇", "wēi hè"], [233, "桅桿", "wéi gān"], [234, "渦流", "wō liú"], [235, "沃土", "wò tǔ"], [236, "無垠", "wú yín"], [237, "奚落", "xī luò"], [238, "舷窗", "xián chuāng"], [239, "肖像", "xiào xiàng"], [240, "笑容可掬", "xiào róng kě jū"], [241, "褻瀆", "xiè dú"], [242, "行賄", "xíng huì"], [243, "胸襟", "xiōng jīn"], [244, "胸腔", "xiōng qiāng"], [245, "羞怯", "xiū qiè"], [246, "旋即", "xuán jí"], [247, "旋渦", "xuán wō"], [248, "眩暈", "xuàn yùn"], [249, "血泊", "xuè pō"], [250, "壓軸", "yā zhòu"], [251, "殷紅", "yān hóng"], [252, "眼瞼", "yǎn jiǎn"], [253, "窈窕", "yǎo tiǎo"], [254, "熠熠", "yì yì"], [255, "應屆", "yīng jiè"], [256, "甬道", "yǒng dào"], [257, "黝黑", "yǒu hēi"], [258, "逾期", "yú qī"], [259, "與會", "yù huì"], [260, "運載", "yùn zài"], [261, "造詣", "zào yì"], [262, "招徠", "zhāo lái"], [263, "掌舵", "zhǎng duò"], [264, "癥結", "zhēng jié"], [265, "執拗", "zhí niù"], [266, "桎梏", "zhì gù"], [267, "中意", "zhòng yì"], [268, "佇立", "zhù lì"], [269, "貯備", "zhù bèi"], [270, "贅述", "zhuì shù"], [271, "鑽探", "zuān tàn"]]};
+const recorded=new Set([]); // 高頻字詞已上傳的 MP3 編號，例如 new Set([1]) 對應 audio/1.mp3。
 const $=id=>document.getElementById(id), card=$('card'), synth=window.speechSynthesis;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let deck,index,groups,flipped,active,busy,gesture,utterance,player,timer,copyToken=0,round=0,skipClick=0;
-let voices=[], voiceStep=0, lastChoice='';
-$('total').textContent=data.length;
+let voices=[], voiceStep=0, lastChoice='', lastDateTag='';
+const names={high:'高頻字詞',single:'表二生僻字詞選讀：單音節字',multi:'表二生僻詞語選讀：多音節詞語'};
+let selected='high';
+document.querySelectorAll('.pick').forEach(button=>{
+  const key=button.dataset.set;
+  button.querySelector('small').textContent=`${sets[key].length} 張卡`;
+  button.onclick=()=>{selected=key;start(true)};
+});
+$('back').onclick=()=>{
+  if(active){
+    $('back-tip').textContent='想換一個詞表練習嗎？先按結束朗讀吧！';
+    $('back-tip').hidden=false;
+    return;
+  }
+  stopAudio();round++;copyToken++;
+  $('back-tip').hidden=true;
+  $('retry-voice').hidden=true;$('session').hidden=true;$('choose').hidden=false;
+  $('choose-title').focus();
+};
+function formatToday(){
+  const d=new Date(), y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+  return {label:`${y}年${m}月${day}日`, tag:`${y}-${m}-${day}`};
+}
 function status(text,help=false){$('sound').textContent=text;$('help-link').hidden=!help}
 $('help-link').onclick=e=>{e.preventDefault();const help=$('speech-help');help.open=true;help.querySelector('summary').focus();help.scrollIntoView({block:'start'})};
 function stopAudio(){clearTimeout(timer);const p=player,u=utterance;player=utterance=null;if(p){p.pause();p.removeAttribute('src');p.load()}if(u&&synth)synth.cancel()}
-function show(){const [,w,p]=deck[index];card.style.transform='';card.classList.remove('flip');card.setAttribute('aria-expanded','false');flipped=false;$('pin').hidden=$('audio').hidden=$('retry-voice').hidden=true;$('word').textContent=w;$('pin').textContent=p;$('hint').textContent='點擊卡片查看拼音';$('progress').textContent=`第 ${index+1}／${deck.length} 張`;status('')}
-function start(focus=false){round++;copyToken++;deck=data.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}index=0;groups=[[],[]];busy=false;active=true;gesture=null;skipClick=0;$('results').hidden=true;$('game').hidden=false;show();if(focus)card.focus()}
-card.onclick=e=>{if(!active||busy||(e.detail&&performance.now()<skipClick))return;flipped=!flipped;card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');card.setAttribute('aria-expanded',String(flipped));$('pin').hidden=$('audio').hidden=!flipped;$('hint').textContent=flipped?'點擊卡片返回正面':'點擊卡片查看拼音';if(!flipped){stopAudio();status('');$('retry-voice').hidden=true}};
+function show(){const [,w,p]=deck[index];card.style.transform='';card.classList.remove('flip');card.setAttribute('aria-expanded','false');flipped=false;$('pin').hidden=$('audio').hidden=$('retry-voice').hidden=true;$('word').classList.toggle('long',[...w].length>2);$('pin').classList.toggle('long',p.length>12);$('word').textContent=w;$('pin').textContent=p;$('hint').textContent='點擊卡片查看拼音';$('progress').textContent=`第 ${index+1}／${deck.length} 張`;status('')}
+function start(focus=false){round++;copyToken++;$('back-tip').hidden=true;$('choose').hidden=true;$('session').hidden=false;$('list-title').textContent=names[selected];$('total').textContent=sets[selected].length;deck=sets[selected].slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}index=0;groups=[[],[]];busy=false;active=true;gesture=null;skipClick=0;$('results').hidden=true;$('game').hidden=false;show();if(focus)card.focus()}
+card.onclick=e=>{if(!active||busy||(e.detail&&performance.now()<skipClick))return;$('back-tip').hidden=true;flipped=!flipped;card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');card.setAttribute('aria-expanded',String(flipped));$('pin').hidden=$('audio').hidden=!flipped;$('hint').textContent=flipped?'點擊卡片返回正面':'點擊卡片查看拼音';if(!flipped){stopAudio();status('');$('retry-voice').hidden=true}};
 function refreshVoices(){try{voices=synth?synth.getVoices():[]}catch{voices=[]}}
 if(synth){refreshVoices();if(synth.addEventListener)synth.addEventListener('voiceschanged',refreshVoices)}
 function rank(v){const l=String(v.lang).toLowerCase().replace(/_/g,'-');if(/^(yue|zh-hk|zh-mo|zh-hant-hk|zh-hant-mo)(-|$)/.test(l))return 0;if(/^(zh-cn|zh-hans-cn|cmn-cn)(-|$)/.test(l))return 3;return /^(zh-tw|zh-hant-tw|zh-sg|zh-hans|cmn)(-|$)/.test(l)?2:0}
@@ -309,21 +461,22 @@ function speak(w,p,rate,retry){if(!synth||!window.SpeechSynthesisUtterance){stat
 try{const u=new SpeechSynthesisUtterance(w.split('/')[0]);utterance=u;if(choice.v)u.voice=choice.v;u.lang=choice.lang;u.rate=rate;u.volume=1;$('retry-voice').hidden=false;
 const fail=code=>{if(utterance!==u)return;stopAudio();status(`未能播放示範${code?'（'+code+'）':''}。可於頁底換音色重播。`,true)};
 u.onstart=()=>{if(utterance===u){clearTimeout(timer);status(`正在播放：${choice.label}`,false)}};
-u.onend=()=>{if(utterance!==u)return;clearTimeout(timer);utterance=null;status(`語音程序已結束：${choice.label}。${p.includes('、')?'其他讀音請參考拼音。':''}`,true)};
+u.onend=()=>{if(utterance!==u)return;clearTimeout(timer);utterance=null;status(`語音程序已結束：${choice.label}。${/[、/]/.test(p)?'其他讀音請參考拼音。':''}`,true)};
 u.onerror=e=>fail(e.error);status(`正在啟動：${choice.label}`);timer=setTimeout(()=>fail('未收到播放通知'),7000);synth.speak(u);
 }catch{stopAudio();status('未能啟動裝置語音。',true)}}
-function play(retry=false){if(!active||!flipped||busy)return;stopAudio();const [id,w,p]=deck[index],rate=Number($('rate').value);if(!recorded.has(id)){speak(w,p,rate,retry);return}$('retry-voice').hidden=true;const audio=new Audio(`audio/${id}.mp3`);player=audio;audio.playbackRate=rate;status('正在載入錄音…');const fail=()=>{if(player!==audio)return;stopAudio();status('未能播放錄音，請確認 MP3 已上傳。',true)};audio.onerror=fail;audio.onplaying=()=>{if(player===audio)status('正在播放示範錄音。')};audio.onended=()=>{if(player===audio)status('錄音已播完。',true)};try{const pending=audio.play();if(pending)pending.catch(fail)}catch{fail()}}
+function play(retry=false){if(!active||!flipped||busy)return;stopAudio();const [id,w,p]=deck[index],rate=Number($('rate').value);if(selected!=='high'||!recorded.has(id)){speak(w,p,rate,retry);return}$('retry-voice').hidden=true;const audio=new Audio(`audio/${id}.mp3`);player=audio;audio.playbackRate=rate;status('正在載入錄音…');const fail=()=>{if(player!==audio)return;stopAudio();status('未能播放錄音，請確認 MP3 已上傳。',true)};audio.onerror=fail;audio.onplaying=()=>{if(player===audio)status('正在播放示範錄音。')};audio.onended=()=>{if(player===audio)status('錄音已播完。',true)};try{const pending=audio.play();if(pending)pending.catch(fail)}catch{fail()}}
 $('play').onclick=()=>play();$('retry-voice').onclick=()=>play(true);
 $('rate').onchange=()=>{if(player)player.playbackRate=Number($('rate').value);else if(utterance){stopAudio();status('語速已調整，請再次點擊示範。')}};
-function mark(side,swipe=false){if(!active||busy)return;stopAudio();groups[side].push(deck[index]);if(index+1===deck.length){finish();return}const r=round;busy=true;const next=()=>{if(active&&round===r){index++;busy=false;show()}};if(swipe&&!reduced.matches){card.style.transform=`translateX(${side===0?'-':''}110%)`;setTimeout(next,180)}else next()}
+function mark(side,swipe=false){if(!active||busy)return;$('back-tip').hidden=true;stopAudio();groups[side].push(deck[index]);if(index+1===deck.length){finish();return}const r=round;busy=true;const next=()=>{if(active&&round===r){index++;busy=false;show()}};if(swipe&&!reduced.matches){card.style.transform=`translateX(${side===0?'-':''}110%)`;setTimeout(next,180)}else next()}
 card.onpointerdown=e=>{if(!active||busy||!e.isPrimary||e.button!==0)return;skipClick=0;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};card.setPointerCapture(e.pointerId)};
 card.onpointermove=e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;const x=e.clientX-g.x,y=e.clientY-g.y;if(Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.3)g.drag=true;if(g.drag&&!reduced.matches)card.style.transform=`translateX(${x}px)`};
 card.onpointerup=e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;const x=e.clientX-g.x,y=e.clientY-g.y;if(g.drag)skipClick=performance.now()+400;if(Math.abs(x)>=Math.min(70,card.clientWidth*.19)&&Math.abs(x)>Math.abs(y)*1.3){skipClick=performance.now()+400;mark(x<0?0:1,true)}else card.style.transform=''};
 card.onpointercancel=()=>{gesture=null;card.style.transform=''};
 $('left').onclick=()=>mark(0);$('right').onclick=()=>mark(1);
-function finish(){if(!active)return;active=false;stopAudio();$('game').hidden=true;$('results').hidden=false;$('manual').hidden=true;$('retry-voice').hidden=true;const lists=$('lists');lists.textContent='';$('text').value=groups.map((g,i)=>{const h=document.createElement('h3'),p=document.createElement('p');h.textContent=`${['已掌握','再練習'][i]}（${g.length}）`;p.textContent=g.map(([,w,p])=>`${w}（${p}）`).join('、')||'無';lists.append(h,p);return `${h.textContent}\n${p.textContent}`}).join('\n\n');$('copyNote').textContent='正在複製結果…';copy();$('heading').focus()}
-async function copy(){const token=++copyToken;try{await navigator.clipboard.writeText($('text').value);if(token!==copyToken)return;$('manual').hidden=true;$('copyNote').textContent='已複製朗讀結果，可貼到手機記事本。'}catch{if(token!==copyToken)return;$('manual').hidden=false;$('copyNote').textContent='未能自動複製，可重試或手動複製。'}}
-$('end').onclick=finish;$('copy').onclick=copy;$('restart').onclick=()=>start(true);start();
+function finish(){if(!active)return;active=false;stopAudio();$('back-tip').hidden=true;$('game').hidden=true;$('results').hidden=false;$('manual').hidden=true;$('retry-voice').hidden=true;const today=formatToday();lastDateTag=today.tag;const practiced=groups[0].length+groups[1].length, totalCount=deck.length;$('result-date').textContent=`練習日期：${today.label}｜本次練習字詞數量：${practiced}/${totalCount}`;const lists=$('lists');lists.textContent='';$('text').value=`${names[selected]}\n練習日期：${today.label}\n本次練習字詞數量：${practiced}/${totalCount}\n\n`+groups.map((g,i)=>{const h=document.createElement('h3'),p=document.createElement('p');h.textContent=`${['已掌握','再練習'][i]}（${g.length}）`;p.textContent=g.map(([,w,p])=>`${w}（${p}）`).join('、')||'無';lists.append(h,p);return `${h.textContent}\n${p.textContent}`}).join('\n\n');$('copyNote').textContent='正在複製結果…';copy();$('heading').focus()}
+async function copy(){const token=++copyToken;try{await navigator.clipboard.writeText($('text').value);if(token!==copyToken)return;$('manual').hidden=true;$('copyNote').textContent='已複製朗讀結果，可貼到手機記事本。'}catch{if(token!==copyToken)return;$('manual').hidden=false;$('copyNote').textContent='未能自動複製，可重試、下載 TXT 或手動複製。'}}
+function downloadTxt(){const blob=new Blob(['\uFEFF'+$('text').value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`字詞左記右練_${names[selected].replace(/[：:]/g,'_')}_${lastDateTag||formatToday().tag}.txt`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('end').onclick=finish;$('copy').onclick=copy;$('download').onclick=downloadTxt;$('restart').onclick=()=>start(true);
 </script>
 </body>
 </html>
